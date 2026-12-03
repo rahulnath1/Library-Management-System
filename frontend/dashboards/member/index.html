@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#142b4a">
+    <title>Member Dashboard | Library Management System</title>
+    <link rel="stylesheet" href="../admin/shared/admin.css">
+    <link rel="stylesheet" href="css/member.css">
+    <script defer src="../../js/auth.js"></script>
+    <script defer src="shared/memberShell.js"></script>
+    <script defer src="js/dashboard.js"></script>
+  </head>
+  <body data-member-page="dashboard">
+    <section class="admin-access" id="access-state" aria-live="polite">
+      <div class="admin-access-card">
+        <h1 id="access-title">Verifying your account</h1>
+        <p id="access-message">Please wait while we confirm your member access.</p>
+        <button class="button button-secondary" id="access-retry" type="button" hidden>Try again</button>
+        <button class="button button-secondary" id="access-logout" type="button" hidden>Sign out</button>
+      </div>
+    </section>
+    <div class="admin-layout" id="member-layout" hidden>
+      <aside class="admin-sidebar" id="member-sidebar" aria-label="Member navigation"></aside>
+      <div class="admin-main">
+        <header class="admin-topbar" id="member-header"></header>
+        <main class="module-content">
+          <section class="module-heading">
+            <div>
+              <p class="module-eyebrow">Your library account</p>
+              <h1>Dashboard</h1>
+              <p class="module-description">A private summary of your books, reservations and outstanding fines.</p>
+            </div>
+          </section>
+          <section class="member-stats" id="member-stats" aria-label="Your library summary">
+            <p class="member-empty">Loading your account summary…</p>
+          </section>
+          <h2 class="member-section-heading">Your library</h2>
+          <section class="table-card">
+            <div class="dialog-body">
+              <p class="module-description">Browse the catalogue to find a title. You can place a reservation when no physical copies are available.</p>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <div class="toast" id="member-toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

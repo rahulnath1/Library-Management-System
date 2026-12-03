@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#142b4a">
+    <title>Librarian Dashboard | Library Management System</title>
+    <link rel="stylesheet" href="../admin/shared/admin.css">
+    <link rel="stylesheet" href="css/librarian.css">
+    <script defer src="../../js/auth.js"></script>
+    <script defer src="shared/librarianShell.js"></script>
+    <script defer src="js/dashboard.js"></script>
+  </head>
+  <body data-librarian-page="dashboard">
+    <section class="admin-access" id="access-state" aria-live="polite">
+      <div class="admin-access-card">
+        <h1 id="access-title">Verifying your account</h1>
+        <p id="access-message">Please wait while we confirm your librarian access.</p>
+        <button class="button button-secondary" id="access-retry" type="button" hidden>Try again</button>
+        <button class="button button-secondary" id="access-logout" type="button" hidden>Sign out</button>
+      </div>
+    </section>
+    <div class="admin-layout" id="librarian-layout" hidden>
+      <aside class="admin-sidebar" id="librarian-sidebar" aria-label="Librarian navigation"></aside>
+      <div class="admin-main">
+        <header class="admin-topbar" id="librarian-header"></header>
+        <main class="module-content">
+          <section class="module-heading">
+            <div>
+              <p class="module-eyebrow">Circulation desk</p>
+              <h1>Dashboard</h1>
+              <p class="module-description">A live overview of the library catalogue and circulation.</p>
+            </div>
+          </section>
+          <section class="librarian-stats" id="librarian-stats" aria-label="Library summary">
+            <p class="librarian-loading">Loading library statistics…</p>
+          </section>
+          <h2 class="librarian-section-heading">Librarian workspace</h2>
+          <section class="table-card">
+            <div class="dialog-body">
+              <p class="module-description">Use the navigation to search the catalogue, issue or return a copy, and view member details. Loan dates and copy availability are managed by the database procedures.</p>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <div class="toast" id="librarian-toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

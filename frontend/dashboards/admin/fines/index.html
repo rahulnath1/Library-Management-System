@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#142b4a">
+    <title>Fines | Admin | Library Management System</title>
+    <link rel="stylesheet" href="../shared/admin.css">
+    <script defer src="../../../js/auth.js"></script>
+    <script defer src="../shared/adminShell.js"></script>
+    <script defer src="js/fines.js"></script>
+  </head>
+  <body data-admin-page="fines">
+    <section class="admin-access" id="access-state" aria-live="polite">
+      <div class="admin-access-card">
+        <h1 id="access-title">Verifying your account</h1>
+        <p id="access-message">Please wait while we confirm your admin access.</p>
+        <button class="button button-secondary" id="access-retry" type="button" hidden>Try again</button>
+        <button class="button button-secondary" id="access-logout" type="button" hidden>Sign out</button>
+      </div>
+    </section>
+    <div class="admin-layout" id="admin-layout" hidden>
+      <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin navigation"></aside>
+      <div class="admin-main">
+        <header class="admin-topbar" id="admin-header"></header>
+        <main class="module-content">
+          <section class="module-heading">
+            <div>
+              <p class="module-eyebrow">Overdue charges</p>
+              <h1>Fines</h1>
+              <p class="module-description">Review fine balances and record full or partial payments.</p>
+            </div>
+          </section>
+          <div class="toolbar">
+            <label class="toolbar-search">
+              <span class="sr-only">Search member or book title</span>
+              <input id="fine-search" type="search" maxlength="100" placeholder="Search member or book title">
+            </label>
+            <select id="fine-status-filter" aria-label="Filter by payment status">
+              <option value="">All fines</option>
+              <option value="unpaid">Unpaid / partial</option>
+              <option value="paid">Paid</option>
+            </select>
+            <button class="button button-secondary" id="clear-fine-filters" type="button">Clear</button>
+          </div>
+          <section class="table-card" aria-label="Fines list">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th>Member</th><th>Book</th><th>Fine date</th><th>Total</th><th>Paid</th><th>Balance</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="fine-rows"></tbody>
+              </table>
+            </div>
+            <div class="table-footer">
+              <span id="fine-count">Loading fines…</span>
+              <div class="pagination-controls" id="fine-pagination"></div>
+            </div>
+          </section>
+          <p class="form-hint reservation-note">Payments update the existing <code>fines.paid_amount</code> value; individual payment history is not stored in this schema.</p>
+        </main>
+      </div>
+    </div>
+
+    <dialog class="dialog" id="payment-dialog">
+      <form id="payment-form">
+        <div class="dialog-header">
+          <div><h2>Record fine payment</h2><p id="payment-context"></p></div>
+          <button class="dialog-close" type="button" data-close="payment-dialog" aria-label="Close">×</button>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-error" id="payment-error" hidden></p>
+          <div class="form-field">
+            <label for="payment-amount">Payment amount (INR) *</label>
+            <input id="payment-amount" type="number" min="0.01" step="0.01" required>
+            <span class="form-hint" id="payment-balance"></span>
+          </div>
+        </div>
+        <div class="dialog-footer">
+          <button class="button button-secondary" type="button" data-close="payment-dialog">Cancel</button>
+          <button class="button button-primary" id="save-payment" type="submit">Record payment</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="admin-toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

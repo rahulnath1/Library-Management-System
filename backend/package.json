@@ -1,0 +1,24 @@
+{
+  "name": "library-management-system-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backend foundation for the Library Management System college project",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "set-password": "node scripts/setUserPassword.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.14.4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

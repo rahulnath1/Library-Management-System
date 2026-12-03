@@ -1,0 +1,143 @@
+.librarian-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.librarian-stat {
+  min-height: 122px;
+  padding: 18px;
+  border: 1px solid #e5eaf0;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(28 47 70 / 2%);
+}
+
+.librarian-stat-label {
+  color: #78889a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.librarian-stat-value {
+  margin-top: 15px;
+  color: #193553;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 29px;
+  line-height: 1;
+}
+
+.librarian-stat-note {
+  margin-top: 8px;
+  color: #8793a1;
+  font-size: 10px;
+}
+
+.librarian-section-heading {
+  margin: 28px 0 13px;
+  color: #203b59;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.librarian-loading,
+.librarian-empty,
+.librarian-error {
+  padding: 24px;
+  color: #78889a;
+  font-size: 12px;
+  text-align: center;
+}
+
+.librarian-error {
+  color: #a03d37;
+}
+
+.librarian-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #edf5ef;
+  color: #3b754a;
+  font-size: 9px;
+  font-weight: 750;
+  text-transform: capitalize;
+}
+
+.librarian-status.overdue,
+.librarian-status.inactive {
+  background: #fff0ed;
+  color: #a4443a;
+}
+
+.librarian-status.returned {
+  background: #f0f2f5;
+  color: #657487;
+}
+
+.loan-row-overdue {
+  background: #fff9f7;
+}
+
+.librarian-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.librarian-detail {
+  padding: 12px;
+  border: 1px solid #e8edf2;
+  border-radius: 7px;
+  background: #fbfcfd;
+}
+
+.librarian-detail span {
+  display: block;
+  margin-bottom: 5px;
+  color: #7d8b9b;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.librarian-detail strong {
+  color: #334b66;
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1050px) {
+  .librarian-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .librarian-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .librarian-stat {
+    min-height: 106px;
+    padding: 14px;
+  }
+
+  .librarian-stat-value {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 440px) {
+  .librarian-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}

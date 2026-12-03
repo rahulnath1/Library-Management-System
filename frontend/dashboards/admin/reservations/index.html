@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#142b4a">
+    <title>Reservations | Admin | Library Management System</title>
+    <link rel="stylesheet" href="../shared/admin.css">
+    <script defer src="../../../js/auth.js"></script>
+    <script defer src="../shared/adminShell.js"></script>
+    <script defer src="js/reservations.js"></script>
+  </head>
+  <body data-admin-page="reservations">
+    <section class="admin-access" id="access-state" aria-live="polite">
+      <div class="admin-access-card">
+        <h1 id="access-title">Verifying your account</h1>
+        <p id="access-message">Please wait while we confirm your admin access.</p>
+        <button class="button button-secondary" id="access-retry" type="button" hidden>Try again</button>
+        <button class="button button-secondary" id="access-logout" type="button" hidden>Sign out</button>
+      </div>
+    </section>
+    <div class="admin-layout" id="admin-layout" hidden>
+      <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin navigation"></aside>
+      <div class="admin-main">
+        <header class="admin-topbar" id="admin-header"></header>
+        <main class="module-content">
+          <section class="module-heading">
+            <div>
+              <p class="module-eyebrow">Member requests</p>
+              <h1>Reservations</h1>
+              <p class="module-description">Review requests and apply valid pending status changes.</p>
+            </div>
+          </section>
+          <div class="toolbar">
+            <label class="toolbar-search">
+              <span class="sr-only">Search member or book title</span>
+              <input id="reservation-search" type="search" maxlength="100" placeholder="Search member or book title">
+            </label>
+            <select id="reservation-status-filter" aria-label="Filter by reservation status">
+              <option value="">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="fulfilled">Fulfilled</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+            <button class="button button-secondary" id="clear-reservation-filters" type="button">Clear</button>
+          </div>
+          <section class="table-card" aria-label="Reservations list">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th>Member</th><th>Book</th><th>Reservation date</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody id="reservation-rows"></tbody>
+              </table>
+            </div>
+            <div class="table-footer">
+              <span id="reservation-count">Loading reservations…</span>
+              <div class="pagination-controls" id="reservation-pagination"></div>
+            </div>
+          </section>
+          <p class="form-hint reservation-note">
+            A pending request can be cancelled, or fulfilled after a matching active loan exists for that member and book.
+          </p>
+        </main>
+      </div>
+    </div>
+    <div class="toast" id="admin-toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

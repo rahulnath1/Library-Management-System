@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#142b4a">
+    <title>Books | Admin | Library Management System</title>
+    <link rel="stylesheet" href="../shared/admin.css">
+    <script defer src="../../../js/auth.js"></script>
+    <script defer src="../shared/adminShell.js"></script>
+    <script defer src="js/books.js"></script>
+  </head>
+  <body data-admin-page="books">
+    <section class="admin-access" id="access-state" aria-live="polite">
+      <div class="admin-access-card">
+        <h1 id="access-title">Verifying your account</h1>
+        <p id="access-message">Please wait while we confirm your admin access.</p>
+        <button class="button button-secondary" id="access-retry" type="button" hidden>Try again</button>
+        <button class="button button-secondary" id="access-logout" type="button" hidden>Sign out</button>
+      </div>
+    </section>
+
+    <div class="admin-layout" id="admin-layout" hidden>
+      <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin navigation"></aside>
+      <div class="admin-main">
+        <header class="admin-topbar" id="admin-header"></header>
+        <main class="module-content">
+          <section class="module-heading">
+            <div>
+              <p class="module-eyebrow">Catalogue management</p>
+              <h1>Books</h1>
+              <p class="module-description">Manage titles, authors, categories and physical copies.</p>
+            </div>
+            <button class="button button-primary" id="add-book" type="button">+ Add book</button>
+          </section>
+
+          <div class="toolbar">
+            <label class="toolbar-search">
+              <span class="sr-only">Search title, ISBN or author</span>
+              <input id="book-search" type="search" maxlength="100" placeholder="Search title, ISBN or author">
+            </label>
+            <select id="book-category-filter" aria-label="Filter by category">
+              <option value="">All categories</option>
+            </select>
+            <button class="button button-secondary" id="clear-book-filters" type="button">Clear</button>
+          </div>
+
+          <section class="table-card" aria-label="Books list">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Book</th><th>ISBN</th><th>Category</th><th>Authors</th>
+                    <th>Copies</th><th>Available</th><th>Issued</th><th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="book-rows"></tbody>
+              </table>
+            </div>
+            <div class="table-footer">
+              <span id="book-count">Loading books…</span>
+              <div class="pagination-controls" id="book-pagination"></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <dialog class="dialog" id="book-dialog">
+      <form id="book-form">
+        <div class="dialog-header">
+          <div><h2 id="book-dialog-title">Add a book</h2><p>Enter catalogue details and choose existing authors.</p></div>
+          <button class="dialog-close" type="button" data-close="book-dialog" aria-label="Close">×</button>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-error" id="book-form-error" hidden></p>
+          <div class="form-grid">
+            <div class="form-field form-field-wide">
+              <label for="book-title">Title *</label>
+              <input id="book-title" name="title" maxlength="200" required>
+            </div>
+            <div class="form-field">
+              <label for="book-isbn">ISBN</label>
+              <input id="book-isbn" name="isbn" maxlength="20">
+            </div>
+            <div class="form-field">
+              <label for="book-year">Publication year</label>
+              <input id="book-year" name="publication_year" type="number" min="1" max="9999">
+            </div>
+            <div class="form-field form-field-wide">
+              <label for="book-category">Category</label>
+              <select id="book-category" name="category_id">
+                <option value="">No category</option>
+              </select>
+            </div>
+            <div class="form-field form-field-wide">
+              <label>Authors</label>
+              <div class="choice-list" id="author-options"></div>
+              <span class="form-hint">Choose from authors already in the database.</span>
+            </div>
+          </div>
+        </div>
+        <div class="dialog-footer">
+          <button class="button button-secondary" type="button" data-close="book-dialog">Cancel</button>
+          <button class="button button-primary" id="save-book" type="submit">Save book</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="dialog" id="book-details-dialog">
+      <div class="dialog-header">
+        <div><h2>Book details</h2><p>Catalogue information and physical copy records.</p></div>
+        <button class="dialog-close" type="button" data-close="book-details-dialog" aria-label="Close">×</button>
+      </div>
+      <div class="dialog-body">
+        <div id="book-details"></div>
+        <h3 class="subsection-title">Physical copies</h3>
+        <div class="table-scroll copy-table-scroll">
+          <table class="data-table">
+            <thead><tr><th>Accession number</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="copy-rows"></tbody>
+          </table>
+        </div>
+        <form id="copy-form" class="copy-form">
+          <p class="form-error" id="copy-form-error" hidden></p>
+          <div class="form-field">
+            <label for="copy-accessions">Add accession numbers</label>
+            <textarea id="copy-accessions" placeholder="LMS-2026-031&#10;LMS-2026-032" maxlength="2048"></textarea>
+            <span class="form-hint">Enter one unique accession number per line (up to 50 at a time).</span>
+          </div>
+          <button class="button button-secondary" id="add-copies" type="submit">Add copies</button>
+        </form>
+      </div>
+      <div class="dialog-footer">
+        <button class="button button-secondary" type="button" data-close="book-details-dialog">Close</button>
+        <button class="button button-primary" id="edit-detail-book" type="button">Edit book</button>
+      </div>
+    </dialog>
+
+    <div class="toast" id="admin-toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>
